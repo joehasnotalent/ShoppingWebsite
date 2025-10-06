@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+    {% block content %}
+    <body>
+        <h1 style="text-align: center;">Your Basket</h1>
+        <div class="basket">
+            <ul>
+                {% set total = namespace(value=0) %}
+                {% for item in basket %}
+                {% set lineTotal = item.quantity * item.price %}
+                {% set lineTotal = lineTotal | float %}
+                {% set total.value = total.value + lineTotal %}
+                <div class="basket-item">
+                    <form action="{{ url_for('remove_from_basket', item_id=item.id) }}" method="POST" style="display: inline;">
+                        <h2 style="display: inline;">
+                            <b>-</b> {{ item.quantity }}x {{ item.name }} - £{{ lineTotal | round(2) }}
+                            <button type="submit" class="btn btn-warning btn-sm">Remove</button>
+                        </h2>
+                    </form>
+                </div>
+                {% endfor %}
+            </ul>
+        </div>
+        <h2 style="text-align: center;">Total: £{{ total.value | float }}</h2>
+        <div class="buttons">
+            <form action="{{ url_for('clear_basket') }}" method="POST">
+                <button type="submit" class="btn btn-danger btn-lg">Clear Basket</button>
+            </form>
+            <br>
+            <form action="{{ url_for('checkout') }}" method="GET">
+                <button type="submit" class="btn btn-success btn-lg">Checkout</button>
+            </form>
+            
+        </div>
+    </body>
+    {% endblock %}

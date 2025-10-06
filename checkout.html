@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<body>
+    <h1 style="text-align: center;">Checkout</h1>
+    <div class="checkout">
+        <div class="orderForm">
+            {{ wtf.quick_form(form) }}
+        </div> 
+    </div>    
+</body>
+{% endblock %}
+

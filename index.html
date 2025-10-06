@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<body>
+    <h1 style="text-align: center;">Items for Sale</h1>
+    <div class = "sort-menu">
+        <h3>Sort by:</h3><br>
+            <div class="sort-options">
+            <a href="{{ url_for('galleryPage', sort='nameAsc') }}">Name: A-Z</a>
+            <a href="{{ url_for('galleryPage', sort='nameDesc') }}">Name: Z-A</a>
+            <a href="{{ url_for('galleryPage', sort='priceAsc') }}">Price: Low to High</a>
+            <a href="{{ url_for('galleryPage', sort='priceDesc') }}">Price: High to Low</a>
+            <a href="{{ url_for('galleryPage', sort='carbonfootprintAsc') }}">Carbon Footprint: Low to High</a>
+            <a href="{{ url_for('galleryPage', sort='carbonfootprintDesc') }}">Carbon Footprint: High to Low</a>
+            </div>
+    </div>
+    <div class="gallery">
+            {% for item in items %}
+                <div class="gallery-item">
+                    <h2>{{ item.name }}</h2>
+                    <a href="item/{{ item.id }}">
+                        <img src = static\{{ item.image }} alt="{{ item.name }}" width="150px" height="auto">
+                    </a>
+                    <p>Price: £{{ item.price }}</p>
+                    <p>{{ item.description }}</p>
+                    <p>Carbon Footprint: {{ item.carbonfootprint }}kg CO2e</p>
+                    <div class="form-group">
+                        <b>Quick add to cart:</b>
+                    <form method="POST" action="{{ url_for('add_to_basket', item_id=item.id) }}">
+                        {{ forms[item.id].hidden_tag() }}
+                        {{ forms[item.id].order }}
+                        {{ forms[item.id].submit }}
+                    </form>
+                    </div>
+                </div>
+            {% endfor %}
+    </div>
+</body>
+{% endblock %}

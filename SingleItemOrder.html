@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <body>
+        <div class="header">
+            <h1 style="text-align: center;">Added <b>{{ order }}</b> of <b>{{ item.name }}</b> to basket!</h1>
+        </div>
+        <div class="item">
+            <div class="itemText">
+                <h1>{{ item.name }}</h1>
+                <p>Price: £{{ item.price }}</p>
+                <p>{{ item.description }}</p>
+                <p>Carbon Footprint: {{ item.carbonfootprint }}kg CO2e</p>
+            </div>
+            <img src = {{ url_for('static', filename=item.image) }} width="200px" height=auto>
+        </div>
+
+        <form action="{{ url_for('galleryPage') }}">
+            <button type="submit">Back to Gallery</button>
+        </form>
+    </body>
+{% endblock %}
